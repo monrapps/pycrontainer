@@ -1,0 +1,19 @@
+services:
+  runner:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: crontainer
+    restart: unless-stopped
+    environment:
+      - TZ=${TZ:-America/Sao_Paulo}
+      - CRON_SCHEDULE=${CRON_SCHEDULE:-0 4 * * *}
+      - NODE_ENV=${NODE_ENV:-production}
+    volumes:
+      - ./scripts:/scripts:ro
+      - ./data:/data
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
